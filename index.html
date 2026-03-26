@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Anniversaire Surprise 🎉</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+text-align:center;
+padding:20px;
+}
+
+h1{
+font-size:40px;
+}
+
+.container{
+background:white;
+padding:20px;
+border-radius:15px;
+max-width:800px;
+margin:auto;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+button{
+padding:10px 20px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+margin:10px;
+}
+
+button:hover{
+background:#ff1e4d;
+}
+
+.question{
+margin:20px 0;
+}
+
+textarea{
+width:90%;
+height:80px;
+border-radius:10px;
+padding:10px;
+}
+
+#messages{
+margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎉 Anniversaire de [Prénom] 🎉</h1>
+
+<p>Bienvenue sur le site officiel de son anniversaire.</p>
+
+<button onclick="startQuiz()">Commencer le Quiz</button>
+
+<div id="quiz"></div>
+
+<div id="result"></div>
+
+<hr>
+
+<h2>🎰 Bouton Fun</h2>
+
+<button onclick="fun()">Clique ici</button>
+
+<p id="funResult"></p>
+
+<hr>
+
+<h2>💬 Mur de messages</h2>
+
+<textarea id="messageInput" placeholder="Écris un message..."></textarea>
+
+<br>
+
+<button onclick="addMessage()">Envoyer</button>
+
+<div id="messages"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+"Si cette personne était un animal ?",
+"Si cette personne était une pizza ?",
+"Quel super pouvoir choisirait-il ?",
+"Quel objet prendrait-il sur une île ?",
+"Quel personnage de dessin animé lui ressemble ?",
+"Quelle application serait-il ?",
+"Quel plat pourrait-il manger toute sa vie ?",
+"Quel emoji lui correspond ?",
+"Quel sport ridicule inventerait-il ?",
+"Quel cri de guerre aurait-il ?",
+
+"Quelle danse ridicule ferait-il ?",
+"Quel costume bizarre porterait-il ?",
+"Dans quel film vivrait-il ?",
+"Dans quel jeu vidéo vivrait-il ?",
+"Quel animal de compagnie étrange aurait-il ?",
+"Quel slogan pourrait-il avoir ?",
+"Quel mot inventerait-il ?",
+"Quel festival organiserait-il ?",
+"Quel talent inutile aurait-il ?",
+"Quel bruit bizarre ferait-il ?",
+
+"Quelle nourriture bizarre aimerait-il ?",
+"Quel déguisement choisirait-il ?",
+"Quelle mascotte aurait-il ?",
+"Quel personnage de film serait-il ?",
+"Quel pouvoir bizarre choisirait-il ?",
+"Quel gadget inventerait-il ?",
+"Quel robot construirait-il ?",
+"Quelle planète visiterait-il ?",
+"Quel défi stupide accepterait-il ?",
+"Quelle mission secrète ferait-il ?",
+
+"Quel animal géant affronterait-il ?",
+"Quel sport étrange pratiquerait-il ?",
+"Quelle émission télé ferait-il ?",
+"Quel rôle dans un film ?",
+"Quel générique pour sa vie ?",
+"Quelle statue ferait de lui ?",
+"Quel costume de super héros ?",
+"Quel jeu inventerait-il ?",
+"Quel record bizarre battrait-il ?",
+"Quelle machine folle créerait-il ?",
+
+"Quel pouvoir sur les pigeons ?",
+"Quelle fête bizarre inventerait-il ?",
+"Quel chapeau ridicule porterait-il ?",
+"Quel objet inutile garderait-il ?",
+"Quel nom de restaurant inventerait-il ?",
+"Quel cri dans un combat ?",
+"Quel pouvoir étrange ?",
+"Quel animal magique ?",
+"Quel emoji géant ?",
+"Quel titre pour le film de sa vie ?"
+
+];
+
+let index = 0;
+let score = 0;
+
+function startQuiz(){
+showQuestion();
+}
+
+function showQuestion(){
+
+if(index >= questions.length){
+showResult();
+return;
+}
+
+document.getElementById("quiz").innerHTML = `
+<div class="question">
+<h3>${questions[index]}</h3>
+
+<button onclick="answer()">Réponse A</button>
+<button onclick="answer()">Réponse B</button>
+<button onclick="answer()">Réponse C</button>
+<button onclick="answer()">Réponse D</button>
+
+</div>
+`;
+
+}
+
+function answer(){
+
+score += Math.floor(Math.random()*2);
+
+index++;
+
+showQuestion();
+
+}
+
+function showResult(){
+
+let message="";
+
+if(score<20) message="😂 Tu viens juste de le rencontrer";
+else if(score<35) message="😅 Pas mal mais tu peux mieux faire";
+else if(score<45) message="😎 Très bon ami";
+else message="👑 Tu connais cette personne parfaitement";
+
+document.getElementById("quiz").innerHTML="";
+document.getElementById("result").innerHTML=
+"<h2>Score: "+score+"/50</h2><p>"+message+"</p>";
+
+}
+
+function fun(){
+
+const list=[
+"Tu dois faire une danse ridicule",
+"Fais un compliment à quelqu’un",
+"Raconte une anecdote drôle",
+"Imite un animal",
+"Dis une blague nulle",
+"Fais une pose de super héros"
+];
+
+let random=list[Math.floor(Math.random()*list.length)];
+
+document.getElementById("funResult").innerText=random;
+
+}
+
+function addMessage(){
+
+let input=document.getElementById("messageInput");
+
+let text=input.value;
+
+if(text==="") return;
+
+let div=document.createElement("p");
+
+div.innerText=text;
+
+document.getElementById("messages").appendChild(div);
+
+input.value="";
+
+}
+
+</script>
+
+</body>
+</html>
